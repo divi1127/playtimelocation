@@ -191,7 +191,7 @@ function App() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-slate-50 text-slate-900 overflow-hidden font-sans select-none">
+    <div className="flex flex-col h-[100dvh] bg-slate-50 text-slate-900 overflow-hidden font-sans select-none">
       <header className="h-14 md:h-16 bg-white border-b border-slate-200 px-4 md:px-6 flex items-center justify-between shadow-sm z-20">
         <div className="flex items-center gap-2">
           <div className="bg-primary-600 p-2 rounded-xl text-white shadow-lg">
@@ -211,55 +211,59 @@ function App() {
       </header>
 
       <main className="flex-1 flex flex-col md:flex-row overflow-hidden relative">
-        <div className={`flex-1 relative ${isMobile && activeTab !== 'map' ? 'hidden' : 'block h-full'}`}>
-          <MapView
-            items={filteredData || []}
-            selectedItem={selectedItem}
-            onItemClick={setSelectedItem}
-            completedItems={completedIds}
-            selectedDistrict={selectedDistrict}
-            allDistricts={TN_DISTRICTS}
-          />
-        </div>
-
-        <div className={`w-full md:w-[400px] lg:w-[450px] bg-white border-l border-slate-200 z-10 flex flex-col ${isMobile && activeTab === 'map' ? 'hidden' : 'flex h-full'}`}>
-          {(activeTab === 'list' || !isMobile) && (
-            <Sidebar
-              data={filteredData || []}
-              districts={[...new Set((data || []).map(item => item.District || item.district))].filter(Boolean)}
-              categories={CATEGORIES}
-              selectedDistrict={selectedDistrict}
-              setSelectedDistrict={setSelectedDistrict}
-              selectedCategory={selectedCategory}
-              setSelectedCategory={setSelectedCategory}
-              toggleComplete={toggleComplete}
+        {(!isMobile || activeTab === 'map') && (
+          <div className="flex-1 relative block h-full">
+            <MapView
+              items={filteredData || []}
+              selectedItem={selectedItem}
+              onItemClick={setSelectedItem}
               completedItems={completedIds}
-              onViewOnMap={handleViewOnMap}
+              selectedDistrict={selectedDistrict}
+              allDistricts={TN_DISTRICTS}
             />
-          )}
+          </div>
+        )}
 
-          {(activeTab === 'stats' && isMobile) && (
-            <div className="flex-1 overflow-y-auto p-5 bg-white pb-32">
-              <h2 className="text-xl font-black mb-6">Analytics</h2>
-              <div className="space-y-3">
-                {districtSummary.map(([name, stats]) => (
-                  <div key={name} className="bg-slate-50 p-4 rounded-3xl flex items-center justify-between">
-                    <div className="flex flex-col">
-                      <span className="text-sm font-bold text-slate-800">{name}</span>
-                      <span className="text-[10px] text-slate-500 font-bold uppercase">RECORDS: {stats.total}</span>
-                    </div>
-                    <div className="flex flex-col items-end">
-                      <span className="text-xs font-black text-primary-600">{stats.completed}/{stats.total}</span>
-                      <div className="w-20 h-2 bg-slate-200 rounded-full mt-2 overflow-hidden">
-                        <div className="h-full bg-primary-500" style={{ width: `${(stats.completed / stats.total) * 100}%` }} />
+        {(!isMobile || activeTab !== 'map') && (
+          <div className={`w-full md:w-[400px] lg:w-[450px] bg-white border-l border-slate-200 z-10 flex flex-col ${isMobile ? 'flex h-full' : 'h-full'}`}>
+            {(activeTab === 'list' || !isMobile) && (
+              <Sidebar
+                data={filteredData || []}
+                districts={[...new Set((data || []).map(item => item.District || item.district))].filter(Boolean)}
+                categories={CATEGORIES}
+                selectedDistrict={selectedDistrict}
+                setSelectedDistrict={setSelectedDistrict}
+                selectedCategory={selectedCategory}
+                setSelectedCategory={setSelectedCategory}
+                toggleComplete={toggleComplete}
+                completedItems={completedIds}
+                onViewOnMap={handleViewOnMap}
+              />
+            )}
+
+            {(activeTab === 'stats' && isMobile) && (
+              <div className="flex-1 overflow-y-auto p-5 bg-white pb-32">
+                <h2 className="text-xl font-black mb-6">Analytics</h2>
+                <div className="space-y-3">
+                  {districtSummary.map(([name, stats]) => (
+                    <div key={name} className="bg-slate-50 p-4 rounded-3xl flex items-center justify-between">
+                      <div className="flex flex-col">
+                        <span className="text-sm font-bold text-slate-800">{name}</span>
+                        <span className="text-[10px] text-slate-500 font-bold uppercase">RECORDS: {stats.total}</span>
+                      </div>
+                      <div className="flex flex-col items-end">
+                        <span className="text-xs font-black text-primary-600">{stats.completed}/{stats.total}</span>
+                        <div className="w-20 h-2 bg-slate-200 rounded-full mt-2 overflow-hidden">
+                          <div className="h-full bg-primary-500" style={{ width: `${(stats.completed / stats.total) * 100}%` }} />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </main>
 
       {/* Mobile Nav */}

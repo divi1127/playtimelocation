@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import * as XLSX from 'xlsx';
-import { Search, Map as MapIcon, Upload, CheckCircle2, Loader2, BarChart3, ChevronDown, ChevronUp, List, Settings, Server, TrendingUp } from 'lucide-react';
+import { Search, Map as MapIcon, Upload, CheckCircle2, Loader2, BarChart3, ChevronDown, ChevronUp, List, Settings } from 'lucide-react';
 import { TN_DISTRICTS, CATEGORIES } from './utils/tnDistricts';
 import MapView from './components/MapView';
 import Sidebar from './components/Sidebar';
@@ -283,20 +283,42 @@ function App() {
       </div>
 
       {/* Desktop Footer */}
-      <footer className="hidden md:flex h-8 bg-[#0f172a] text-slate-400 text-[11px] font-mono items-center justify-between px-4 z-20 shrink-0">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <Server size={14} className="text-blue-500" />
-            <span className="font-semibold text-slate-400 tracking-wider">SERVER RECORDS: <span className="text-white">{data?.length || 0}</span></span>
-          </div>
-          <div className="h-3 w-px bg-slate-700" />
-          <div className="flex items-center gap-2">
-            <TrendingUp size={14} className="text-emerald-500" />
-            <span className="font-semibold text-slate-400 tracking-wider">COMPLETED: <span className="text-white">{completedIds?.length || 0}</span></span>
-          </div>
+      <footer className="hidden md:flex h-9 bg-[#080d1a] text-slate-400 text-[11px] font-mono items-center justify-between px-5 z-20 shrink-0 border-t border-slate-800">
+        {/* Left - System Status */}
+        <div className="flex items-center gap-2">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+          </span>
+          <span className="font-bold tracking-widest text-slate-300 uppercase text-[10px]">GIS System Active</span>
         </div>
-        <div className="flex items-center">
-          <span className="font-semibold text-slate-500 tracking-wider">PORT: <span className="text-blue-500">5500</span></span>
+
+        {/* Center - Progress Info */}
+        <div className="flex items-center gap-4">
+          <span className="font-bold tracking-widest text-slate-400 uppercase text-[10px]">
+            Completed Visits: <span className="text-white">{completedIds?.length || 0}</span>
+            <span className="text-slate-600"> / </span>
+            <span className="text-slate-300">{data?.length || 0}</span>
+          </span>
+          <button
+            onClick={() => setCompletedIds([])}
+            className="border border-slate-600 text-slate-300 hover:text-white hover:border-slate-400 px-3 py-0.5 text-[10px] font-bold tracking-widest uppercase transition-colors active:scale-95"
+          >
+            Clear Progress
+          </button>
+        </div>
+
+        {/* Right - Workflow Progress */}
+        <div className="flex items-center gap-3">
+          <span className="font-bold tracking-widest text-slate-400 uppercase text-[10px]">
+            Workflow Progress: <span className="text-blue-400">{data?.length ? Math.round((completedIds.length / data.length) * 100) : 0}%</span>
+          </span>
+          <div className="w-24 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-blue-500 rounded-full transition-all duration-500"
+              style={{ width: `${data?.length ? (completedIds.length / data.length) * 100 : 0}%` }}
+            />
+          </div>
         </div>
       </footer>
     </div>

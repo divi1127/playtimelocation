@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import * as XLSX from 'xlsx';
-import { Search, Map as MapIcon, Upload, CheckCircle2, Loader2, BarChart3, ChevronDown, ChevronUp, List, Settings } from 'lucide-react';
+import { Search, Map as MapIcon, Upload, CheckCircle2, Loader2, BarChart3, ChevronDown, ChevronUp, List, Settings, Server, TrendingUp } from 'lucide-react';
 import { TN_DISTRICTS, CATEGORIES } from './utils/tnDistricts';
 import MapView from './components/MapView';
 import Sidebar from './components/Sidebar';
@@ -216,7 +216,7 @@ function App() {
             items={filteredData || []}
             selectedItem={selectedItem}
             onItemClick={setSelectedItem}
-            completedItems={(data || []).filter(i => i.completed).map(i => i.id)}
+            completedItems={completedIds}
             selectedDistrict={selectedDistrict}
             allDistricts={TN_DISTRICTS}
           />
@@ -233,7 +233,7 @@ function App() {
               selectedCategory={selectedCategory}
               setSelectedCategory={setSelectedCategory}
               toggleComplete={toggleComplete}
-              completedItems={(data || []).filter(i => i.completed).map(i => i.id)}
+              completedItems={completedIds}
               onViewOnMap={handleViewOnMap}
             />
           )}
@@ -277,6 +277,24 @@ function App() {
           <span className="text-[10px] font-black uppercase">Stats</span>
         </button>
       </div>
+
+      {/* Desktop Footer */}
+      <footer className="hidden md:flex h-8 bg-[#0f172a] text-slate-400 text-[11px] font-mono items-center justify-between px-4 z-20 shrink-0">
+        <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <Server size={14} className="text-blue-500" />
+            <span className="font-semibold text-slate-400 tracking-wider">SERVER RECORDS: <span className="text-white">{data?.length || 0}</span></span>
+          </div>
+          <div className="h-3 w-px bg-slate-700" />
+          <div className="flex items-center gap-2">
+            <TrendingUp size={14} className="text-emerald-500" />
+            <span className="font-semibold text-slate-400 tracking-wider">COMPLETED: <span className="text-white">{completedIds?.length || 0}</span></span>
+          </div>
+        </div>
+        <div className="flex items-center">
+          <span className="font-semibold text-slate-500 tracking-wider">PORT: <span className="text-blue-500">5500</span></span>
+        </div>
+      </footer>
     </div>
   );
 }
